@@ -6,20 +6,28 @@
 #include "hfw_settings.h"
 #include "log.h"
 
-int32_t qcfw_hvcall_114(uint64_t phys_addr, uint64_t page_size, uint64_t size, uint64_t* out_lpar_addr)
+#include "hen_lv1.h"
+
+uint64_t qcfw_lv1_peek64(uint64_t addr)
 {
-	system_call_8(10, phys_addr, page_size, size, 0, 0, 0, 0, 114);
-
-	if (out_lpar_addr != NULL)
-		*out_lpar_addr = p2;
-
-	return_to_user_prog(int32_t);
+	system_call_8(10, addr, 0, 0, 0, 0, 0, 0, 34);
+	return_to_user_prog(uint64_t);
 }
 
-int32_t qcfw_hvcall_115(uint64_t lpar_addr)
+void qcfw_lv1_poke64(uint64_t addr, uint64_t val)
 {
-	system_call_8(10, lpar_addr, 0, 0, 0, 0, 0, 0, 115);
-	return_to_user_prog(int32_t);
+	system_call_8(10, addr, val, 0, 0, 0, 0, 0, 35);
+}
+
+uint32_t qcfw_lv1_peek32(uint64_t addr)
+{
+	system_call_8(10, addr, 0, 0, 0, 0, 0, 0, 37);
+	return_to_user_prog(uint32_t);
+}
+
+void qcfw_lv1_poke32(uint64_t addr, uint32_t val)
+{
+	system_call_8(10, addr, (uint64_t)val, 0, 0, 0, 0, 0, 38);
 }
 
 int32_t qcfw_fs_sync(const char* path)
@@ -46,19 +54,9 @@ int32_t qcfw_newfs_dev_flash()
 	return_to_user_prog(int32_t);
 }
 
-bool qcfw_is_exploited()
+bool qcfw_is_stagex()
 {
-	uint64_t lpar_addr = 0;
-
-	int32_t res = qcfw_hvcall_114(0, 12, 4096, &lpar_addr);
-	if (res != 0)
-		return false;
-
-	res = qcfw_hvcall_115(lpar_addr);
-	if (res != 0)
-		return false;
-
-	return true;
+	return (qcfw_lv1_peek64(0x240) == 0x99887766ddccbbaaULL);
 }
 
 bool qcfw_is_nor()
@@ -1594,9 +1592,15 @@ bool qcfw_install_qcfw()
 		return false;
 	}
 
-	if (!qcfw_is_exploited())
+	if (!is_hen_lv1())
 	{
 		PrintString(L"Install Stagex and modchip first!", XAI_PLUGIN, TEX_ERROR);
+		return false;
+	}
+
+	if (!qcfw_is_stagex())
+	{
+		PrintString(L"Update Stagex, reboot then try again", XAI_PLUGIN, TEX_ERROR);
 		return false;
 	}
 

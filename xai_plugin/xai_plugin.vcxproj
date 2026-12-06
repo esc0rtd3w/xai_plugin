@@ -70,6 +70,8 @@
   <ItemGroup>
     <ClCompile Include="badwdsd.cpp" />
     <ClCompile Include="cex2dex.cpp" />
+    <ClCompile Include="frameshift.cpp" />
+    <ClCompile Include="hen_lv1.cpp" />
     <ClCompile Include="hfw_settings.cpp" />
     <ClCompile Include="cobra.cpp" />
     <ClCompile Include="des.cpp" />
@@ -93,6 +95,8 @@
   <ItemGroup>
     <ClInclude Include="badwdsd.h" />
     <ClInclude Include="cex2dex.h" />
+    <ClInclude Include="frameshift.h" />
+    <ClInclude Include="hen_lv1.h" />
     <ClInclude Include="hfw_settings.h" />
     <ClInclude Include="cobra.h" />
     <ClInclude Include="common.h" />
