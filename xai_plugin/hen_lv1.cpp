@@ -70,7 +70,7 @@ bool hen_lv1_run_exploit(bool showSuccess)
 
 	if (!hen_lv1_is_hvcall_114_exploited())
 	{
-		buzzer(DOUBLE_BEEP);
+		buzzer(TRIPLE_BEEP);
 		hen_lv1_dead();
 		return false;
 	}
@@ -79,12 +79,12 @@ bool hen_lv1_run_exploit(bool showSuccess)
 
 	if (!is_hen_lv1())
 	{
-		buzzer(SINGLE_BEEP);
+		buzzer(DOUBLE_BEEP);
 		hen_lv1_dead();
 		return false;
 	}
 
-	buzzer(TRIPLE_BEEP);
+	buzzer(SINGLE_BEEP);
 
 	if (showSuccess)
 		PrintString(L"Success!", XAI_PLUGIN, TEX_SUCCESS);
