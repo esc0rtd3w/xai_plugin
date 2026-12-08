@@ -24,6 +24,7 @@
 #include "rsx.h"
 #include "lv1.h"
 #include "qcfw.h"
+#include "hen_lv1.h"
 
 #define XAI_VERSION "XAI Version 1.20"
 
@@ -2057,6 +2058,9 @@ static void plugin_thread(uint64_t arg)
 	//	usb_firm_loader();
 	*/
 
+	else if (strcmp(action_thread, "hen_lv1_install_otheros") == 0)
+		hen_lv1_install_otheros();
+
 	thread_alive = false;
 	__asm volatile("sync");
 
@@ -2092,6 +2096,17 @@ void xai_plugin_interface_action::xai_plugin_action(const char * action)
 	else if (strcmp(action, "qcfw_dump_emmc_to_usb_12G") == 0)
 	{
 		qcfw_dump_emmc_to_usb_12G();
+		return;
+	}
+
+	else if (strcmp(action, "hen_lv1_run_exploit") == 0)
+	{
+		hen_lv1_run_exploit(true);
+		return;
+	}
+	else if (strcmp(action, "hen_lv1_boot_otheros") == 0)
+	{
+		hen_lv1_boot_otheros();
 		return;
 	}
 

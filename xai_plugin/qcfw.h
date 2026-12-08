@@ -1,4 +1,10 @@
-extern bool qcfw_is_exploited();
+extern uint64_t qcfw_lv1_peek64(uint64_t addr);
+extern void qcfw_lv1_poke64(uint64_t addr, uint64_t val);
+
+extern uint32_t qcfw_lv1_peek32(uint64_t addr);
+extern void qcfw_lv1_poke32(uint64_t addr, uint32_t val);
+
+extern bool qcfw_is_stagex();
 
 extern bool qcfw_is_nor();
 extern bool qcfw_is_emmc();
