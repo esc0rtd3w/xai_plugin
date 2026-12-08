@@ -3,14 +3,6 @@
 #include "frameshift.h"
 #include "qcfw.h"
 
-#define HC182 0x309E48ULL
-#define PEEK_SIG 0xE9630018E96B0000ULL
-
-void frameshift_dead()
-{
-	while (1) {}
-}
-
 int32_t do_frameshift()
 {
 	int32_t rc = frameshift_install();
