@@ -178,6 +178,10 @@ static void plugin_thread(uint64_t arg)
 	{
 		rebootXMB(SYS_SOFT_REBOOT);
 	}
+	else if(strcmp(action_thread,"lv2_reboot_action")==0)
+	{
+		rebootXMB(SYS_LV2_REBOOT);
+	}
 	else if(strcmp(action_thread,"hard_reboot_action")==0)
 	{
 		rebootXMB(SYS_HARD_REBOOT);
