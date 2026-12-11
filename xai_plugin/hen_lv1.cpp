@@ -95,10 +95,17 @@ bool hen_lv1_run_exploit(bool showSuccess)
 void hen_lv1_install_otheros()
 {
 	CellFsStat stat;
-	if (cellFsStat("/dev_usb000/dtbImage.ps3.fself", &stat) != CELL_FS_SUCCEEDED)
+	const char *src = "/dev_usb000/dtbImage.ps3.fself";
+
+	if (cellFsStat(src, &stat) != CELL_FS_SUCCEEDED)
 	{
-		PrintString(L"File not found!", XAI_PLUGIN, TEX_ERROR);
-		return;
+		src = "/dev_hdd0/hen/otheros/dtbImage.ps3.fself";
+
+		if (cellFsStat(src, &stat) != CELL_FS_SUCCEEDED)
+		{
+			PrintString(L"File not found!", XAI_PLUGIN, TEX_ERROR);
+			return;
+		}
 	}
 
 	mount_dev_blind();
@@ -110,11 +117,48 @@ void hen_lv1_install_otheros()
 
 	PrintString(L"Copying...", XAI_PLUGIN, TEX_INFO2);
 
-	if (filecopy("/dev_usb000/dtbImage.ps3.fself", "/dev_blind/sys/dtbImage.ps3.fself"))
+	if (filecopy(src, "/dev_blind/sys/dtbImage.ps3.fself"))
 	{
 		cellFsUnlink("/dev_blind/sys/dtbImage.ps3.fself");
 
 		PrintString(L"Copy failed!", XAI_PLUGIN, TEX_ERROR);
+		return;
+	}
+
+	PrintString(L"Success!", XAI_PLUGIN, TEX_SUCCESS);
+}
+
+void hen_lv1_uninstall_otheros()
+{
+	CellFsStat stat;
+
+	const char *emu = "/dev_hdd0/hen/restore/otheros/ps2_emu.self";
+	const char *gxemu = "/dev_hdd0/hen/restore/otheros/ps2_gxemu.self";
+
+	if (cellFsStat(emu, &stat) != CELL_FS_SUCCEEDED ||
+		cellFsStat(gxemu, &stat) != CELL_FS_SUCCEEDED)
+	{
+		PrintString(L"Restore files not found!", XAI_PLUGIN, TEX_ERROR);
+		return;
+	}
+
+	mount_dev_blind();
+
+	if (cellFsStat("/dev_blind/sys/dtbImage.ps3.fself", &stat) == CELL_FS_SUCCEEDED)
+	{
+		if (cellFsUnlink("/dev_blind/sys/dtbImage.ps3.fself") != CELL_FS_SUCCEEDED)
+		{
+			PrintString(L"Remove failed!", XAI_PLUGIN, TEX_ERROR);
+			return;
+		}
+	}
+
+	PrintString(L"Restoring...", XAI_PLUGIN, TEX_INFO2);
+
+	if (filecopy(emu, "/dev_blind/ps2emu/ps2_emu.self") ||
+		filecopy(gxemu, "/dev_blind/ps2emu/ps2_gxemu.self"))
+	{
+		PrintString(L"Restore failed!", XAI_PLUGIN, TEX_ERROR);
 		return;
 	}
 

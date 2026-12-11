@@ -2064,6 +2064,8 @@ static void plugin_thread(uint64_t arg)
 
 	else if (strcmp(action_thread, "hen_lv1_install_otheros") == 0)
 		hen_lv1_install_otheros();
+	else if (strcmp(action_thread, "hen_lv1_uninstall_otheros") == 0)
+		hen_lv1_uninstall_otheros();
 
 	thread_alive = false;
 	__asm volatile("sync");
