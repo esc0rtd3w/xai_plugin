@@ -1138,6 +1138,11 @@ void toggle_rap_bin()
 	toggle_generic("/dev_hdd0/hen/toggles/rap_bin.on", "Reading from rap.bin", 1);
 }
 
+void toggle_frameshift()
+{
+	toggle_generic("/dev_hdd0/hen/toggles/frameshift.on", "Frameshift LV1 Exploit Auto Launch", 1);
+}
+
 void toggle_hotkey_polling()
 {
 	toggle_generic("/dev_hdd0/hen/toggles/hotkey_polling.off", "HotKey Polling at Launch", 0);

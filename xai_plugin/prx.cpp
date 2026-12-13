@@ -415,6 +415,12 @@ static void plugin_thread(uint64_t arg)
 		toggle_rap_bin();
 	}
 
+	// Frameshift Autoload Toggle
+	else if (strcmp(action_thread, "toggle_frameshift") == 0)
+	{
+		toggle_frameshift();
+	}
+
 	// Plugins
 	else if (strcmp(action_thread, "toggle_wifi_debug_plugin") == 0)
 	{
