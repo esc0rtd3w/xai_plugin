@@ -2067,6 +2067,13 @@ static void plugin_thread(uint64_t arg)
 	//else if(strcmp(action_thread, "usb_firm_loader") == 0)	
 	//	usb_firm_loader();
 	*/
+		
+	else if(strcmp(action_thread, "dump_lv2") == 0)	
+		dump_lv(LV2);		
+	else if(strcmp(action_thread, "dump_lv1") == 0)	
+		dump_lv(LV1);
+	else if(strcmp(action_thread, "dump_ram") == 0)	
+		dump_lv(RAM);
 
 	else if (strcmp(action_thread, "hen_lv1_install_otheros") == 0)
 		hen_lv1_install_otheros();
