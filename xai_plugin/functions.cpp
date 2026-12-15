@@ -349,9 +349,9 @@ void buzzer(uint32_t mode)
 	system_call_3(392, 0x1007, 0xA, mode);
 }
 
-int check_flash_free_space()
+uint64_t check_flash_free_space()
 {
-	uint64_t total_free, avail_free;
+	uint64_t total_free = 0, avail_free = 0;
 	system_call_3(840, (uint64_t)(uint32_t)DEV_BLIND, (uint64_t)(uint32_t)&total_free, (uint64_t)(uint32_t)&avail_free);
 	return avail_free;
 }

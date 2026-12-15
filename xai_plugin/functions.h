@@ -302,7 +302,7 @@ int checkSyscalls(int mode);
 
 void buzzer(uint32_t mode);
 
-int check_flash_free_space();
+uint64_t check_flash_free_space();
 
 int lv2_gelic_eurus_control(uint16_t cmd, uint8_t *cmdbuf, uint64_t cmdbuf_size);
 
