@@ -115,6 +115,12 @@ void hen_lv1_install_otheros()
 
 	cellFsUnlink("/dev_blind/sys/dtbImage.ps3.fself");
 
+	if (stat.st_size > check_flash_free_space())
+	{
+		PrintString(L"Not enough space on /dev_flash!", XAI_PLUGIN, TEX_ERROR);
+		return;
+	}
+
 	PrintString(L"Copying...", XAI_PLUGIN, TEX_INFO2);
 
 	if (filecopy(src, "/dev_blind/sys/dtbImage.ps3.fself"))
