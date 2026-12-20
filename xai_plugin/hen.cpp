@@ -681,6 +681,9 @@ void uninstall_hen()
 	log((char*)"uninstall_hen(): start\n");
 	showMessageRaw("Uninstall PS3HEN: starting...", (char*)XAI_PLUGIN, (char*)TEX_INFO2);
 	
+	// Remove OtherOS
+	cellFsUnlink("/dev_rewrite/sys/dtbImage.ps3.fself");
+
 	// Restore OFW Files
 	const char* src_paths[] = {
 		"/dev_hdd0/hen/restore/coldboot.raf",
@@ -693,7 +696,9 @@ void uninstall_hen()
 		"/dev_hdd0/hen/restore/category_psn.xml",
 		"/dev_hdd0/hen/restore/category_video.xml",
 		"/dev_hdd0/hen/restore/download_list.xml",
-		"/dev_hdd0/hen/restore/registory.xml"
+		"/dev_hdd0/hen/restore/registory.xml",
+		"/dev_hdd0/hen/restore/otheros/ps2_emu.self",
+		"/dev_hdd0/hen/restore/otheros/ps2_gxemu.self"
 	};
 
 	const char* dest_paths[] = {
@@ -707,7 +712,9 @@ void uninstall_hen()
 		"/dev_rewrite/vsh/resource/explore/xmb/category_psn.xml",
 		"/dev_rewrite/vsh/resource/explore/xmb/category_video.xml",
 		"/dev_rewrite/vsh/resource/explore/xmb/download_list.xml",
-		"/dev_rewrite/vsh/resource/explore/xmb/registory.xml"
+		"/dev_rewrite/vsh/resource/explore/xmb/registory.xml",
+		"/dev_rewrite/ps2emu/ps2_emu.self",
+		"/dev_rewrite/ps2emu/ps2_gxemu.self"
 	};
 	
 	for (int i = 0; i < (int)(sizeof(src_paths) / sizeof(src_paths[0])); i++)
@@ -788,6 +795,7 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/bad_htab_menu.png",
         "/dev_hdd0/hen/icon/blind.png",
         "/dev_hdd0/hen/icon/blind2.png",
+        "/dev_hdd0/hen/icon/boot_otheros.png",
         "/dev_hdd0/hen/icon/bubble_download.png",
         "/dev_hdd0/hen/icon/clear_psn_cache.png",
         "/dev_hdd0/hen/icon/clear_web_cache.png",
@@ -798,6 +806,7 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/dump_clean_log.png",
         "/dev_hdd0/hen/icon/dump_disc_hashkey.png",
         "/dev_hdd0/hen/icon/dump_file.png",
+        "/dev_hdd0/hen/icon/dump_full_ram.png",
         "/dev_hdd0/hen/icon/dump_idps.png",
         "/dev_hdd0/hen/icon/dump_log_klicense.png",
         "/dev_hdd0/hen/icon/dump_log_secure_fileid.png",
@@ -811,12 +820,16 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/folder_development.png",
         "/dev_hdd0/hen/icon/folder_download.png",
         "/dev_hdd0/hen/icon/folder_dump.png",
+        "/dev_hdd0/hen/icon/folder_frameshift.png",
         "/dev_hdd0/hen/icon/folder_game.png",
         "/dev_hdd0/hen/icon/folder_hft.png",
         "/dev_hdd0/hen/icon/folder_info.png",
         "/dev_hdd0/hen/icon/folder_ingame.png",
+        "/dev_hdd0/hen/icon/folder_internal_plugins.png",
         "/dev_hdd0/hen/icon/folder_list.png",
         "/dev_hdd0/hen/icon/folder_log.png",
+        "/dev_hdd0/hen/icon/folder_lv1.png",
+        "/dev_hdd0/hen/icon/folder_lv2.png",
         "/dev_hdd0/hen/icon/folder_maintenance.png",
         "/dev_hdd0/hen/icon/folder_plain.png",
         "/dev_hdd0/hen/icon/folder_play.png",
@@ -833,6 +846,7 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/folder_theme.png",
         "/dev_hdd0/hen/icon/folder_theme_select.png",
         "/dev_hdd0/hen/icon/folder_theme_sub.png",
+        "/dev_hdd0/hen/icon/folder_toggle_plugins.png",
         "/dev_hdd0/hen/icon/folder_video.png",
         "/dev_hdd0/hen/icon/folder_warn.png",
         "/dev_hdd0/hen/icon/folder_xmbm.png",
@@ -854,6 +868,7 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/hen_update_theme.png",
         "/dev_hdd0/hen/icon/ingame_enable_ss.png",
         "/dev_hdd0/hen/icon/ingame_override_sfo.png",
+        "/dev_hdd0/hen/icon/install_otheros.png",
         "/dev_hdd0/hen/icon/music.png",
         "/dev_hdd0/hen/icon/package_download.png",
         "/dev_hdd0/hen/icon/photo.png",
@@ -862,10 +877,16 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/power_off.png",
         "/dev_hdd0/hen/icon/power_soft.png",
         "/dev_hdd0/hen/icon/ps3xploit_www.png",
+        "/dev_hdd0/hen/icon/qcfw_dump_emmc_to_usb_12G.png",
+        "/dev_hdd0/hen/icon/qcfw_dump_emmc_to_usb_256M.png",
+        "/dev_hdd0/hen/icon/qcfw_dump_nor_to_usb.png",
+        "/dev_hdd0/hen/icon/qcfw_install_qcfw.png",
+        "/dev_hdd0/hen/icon/qcfw_install_stagex.png",
         "/dev_hdd0/hen/icon/recovery_check_file_system.png",
         "/dev_hdd0/hen/icon/recovery_display_minver.png",
         "/dev_hdd0/hen/icon/recovery_rebuild_db.png",
         "/dev_hdd0/hen/icon/recovery_toggle.png",
+        "/dev_hdd0/hen/icon/run_frameshift.png",
         "/dev_hdd0/hen/icon/settings.png",
         "/dev_hdd0/hen/icon/switch_hen_mode.png",
         "/dev_hdd0/hen/icon/toggle_99_pkg_install.png",
@@ -876,12 +897,15 @@ void uninstall_hen()
         "/dev_hdd0/hen/icon/toggle_clear_web_auth_cache.png",
         "/dev_hdd0/hen/icon/toggle_clear_web_cookie.png",
         "/dev_hdd0/hen/icon/toggle_clear_web_history.png",
+        "/dev_hdd0/hen/icon/toggle_frameshift.png",
         "/dev_hdd0/hen/icon/toggle_hotkey_polling.png",
         "/dev_hdd0/hen/icon/toggle_patch_libaudio.png",
         "/dev_hdd0/hen/icon/toggle_quick_preview.png",
         "/dev_hdd0/hen/icon/toggle_rap_bin.png",
+        "/dev_hdd0/hen/icon/toggle_wifi_debug_plugin.png",
         "/dev_hdd0/hen/icon/trigger_hen_install.png",
         "/dev_hdd0/hen/icon/uninstall_hen.png",
+        "/dev_hdd0/hen/icon/uninstall_otheros.png",
         "/dev_hdd0/hen/icon/video.png",
         "/dev_hdd0/hen/icon/video2.png",
 
@@ -904,9 +928,14 @@ void uninstall_hen()
         "/dev_hdd0/hen/mode/usb/hen_disabled.png",
         "/dev_hdd0/hen/mode/usb/hen_enable.png",
 
+        // dev_hdd0/hen/otheros
+        "/dev_hdd0/hen/otheros/dtbImage.ps3.fself",
+
         // dev_hdd0/hen/restore
         "/dev_hdd0/hen/restore/category_game.xml",
+        "/dev_hdd0/hen/restore/category_game_tool2.xml",
         "/dev_hdd0/hen/restore/category_network.xml",
+        "/dev_hdd0/hen/restore/category_network_tool2.xml",
         "/dev_hdd0/hen/restore/category_psn.xml",
         "/dev_hdd0/hen/restore/category_video.xml",
         "/dev_hdd0/hen/restore/coldboot.raf",
@@ -914,6 +943,9 @@ void uninstall_hen()
         "/dev_hdd0/hen/restore/explore_plugin_full.rco",
         "/dev_hdd0/hen/restore/registory.xml",
         "/dev_hdd0/hen/restore/software_update_plugin.rco",
+
+        "/dev_hdd0/hen/restore/otheros/ps2_emu.self",
+        "/dev_hdd0/hen/restore/otheros/ps2_gxemu.self",
 
         // dev_hdd0/hen/toggles
         "/dev_hdd0/hen/toggles/TOGGLES_GO_HERE.txt",
@@ -924,6 +956,25 @@ void uninstall_hen()
         "/dev_hdd0/hen/toggles/quick_preview/off/explore_plugin.sprx",
         "/dev_hdd0/hen/toggles/quick_preview/on/explore_plugin.sprx",
 	
+        // Runtime toggles
+        "/dev_hdd0/hen/toggles/99_pkg_install.on",
+        "/dev_hdd0/hen/toggles/app_home.on",
+        "/dev_hdd0/hen/toggles/clear_ci.on",
+        "/dev_hdd0/hen/toggles/clear_mi.on",
+        "/dev_hdd0/hen/toggles/clear_ptl.on",
+        "/dev_hdd0/hen/toggles/clear_web_auth_cache.on",
+        "/dev_hdd0/hen/toggles/clear_web_cookie.on",
+        "/dev_hdd0/hen/toggles/clear_web_history.on",
+        "/dev_hdd0/hen/toggles/dev_build_type.on",
+        "/dev_hdd0/hen/toggles/frameshift.on",
+        "/dev_hdd0/hen/toggles/hen_repair.off",
+        "/dev_hdd0/hen/toggles/hen_updater.off",
+        "/dev_hdd0/hen/toggles/hotkey_polling.off",
+        "/dev_hdd0/hen/toggles/patch_libaudio.on",
+        "/dev_hdd0/hen/toggles/quick_preview.on",
+        "/dev_hdd0/hen/toggles/rap_bin.on",
+        "/dev_hdd0/hen/toggles/remap_files.off",
+
         // auto update file
         "/dev_hdd0/hen_updater.off"
     };
@@ -942,6 +993,8 @@ void uninstall_hen()
         "/dev_hdd0/hen/mode/release",
         "/dev_hdd0/hen/mode/usb",
         "/dev_hdd0/hen/mode",
+        "/dev_hdd0/hen/otheros",
+        "/dev_hdd0/hen/restore/otheros",
         "/dev_hdd0/hen/restore",
 
         "/dev_hdd0/hen/toggles/99_pkg_install/off",
