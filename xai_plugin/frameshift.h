@@ -1,3 +1,11 @@
+// Frameshift 1.1.0
+//
+// This is a machine for making cows
+//
+// sagemono 2026
+//
+// https://github.com/sagemono/Frameshift
+
 #ifndef FRAMESHIFT_H
 #define FRAMESHIFT_H
 
